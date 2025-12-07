@@ -2,16 +2,24 @@
   "manifest_version": 3,
   "name": "AI Power Toolkit - Rewrite, Summarize & Explain",
   "version": "1.0.0",
-  "description": "Boost productivity with AI. Rewrite text, summarize articles, and explain code using Google Gemini.",
+  "description": "Boost productivity with AI. Rewrite text, summarize articles & YouTube videos, and explain code using Google Gemini.",
+  
   "permissions": [
     "activeTab",
     "scripting",
     "contextMenus",
     "storage"
   ],
+
   "host_permissions": [
-    "https://generativelanguage.googleapis.com/*"
+    "https://generativelanguage.googleapis.com/*",
+    "https://youtubetranscript.com/*",
+    "https://yt.lemnoslife.com/*",
+    "https://r.jina.ai/*",
+    "*://*.youtube.com/*",
+    "<all_urls>"
   ],
+
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
@@ -20,9 +28,11 @@
       "128": "assets/icon128.png"
     }
   },
+
   "background": {
     "service_worker": "background.js"
   },
+
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
@@ -30,9 +40,20 @@
       "run_at": "document_end"
     }
   ],
+
   "icons": {
     "16": "assets/icon16.png",
     "48": "assets/icon48.png",
     "128": "assets/icon128.png"
-  }
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/highlight.min.js",
+        "assets/github.min.css"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
 }

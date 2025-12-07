@@ -1,3 +1,19 @@
+// Load Highlight.js and GitHub CSS
+function loadHighlightAssets() {
+  // Load highlight.js
+  const script = document.createElement("script");
+  script.src = chrome.runtime.getURL("assets/highlight.min.js");
+  document.head.appendChild(script);
+
+  // Load GitHub style
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = chrome.runtime.getURL("assets/github.min.css");
+  document.head.appendChild(css);
+}
+loadHighlightAssets();
+
+
 // Listen for messages from background
 chrome.runtime.onMessage.addListener((request) => {
   removeExistingModal();
@@ -17,41 +33,57 @@ chrome.runtime.onMessage.addListener((request) => {
   }
 });
 
+
 // Remove previous modal
 function removeExistingModal() {
   const existing = document.getElementById("ai-toolkit-modal");
   if (existing) existing.remove();
 }
 
-/* -------------------------------------------------------
-   PREMIUM MARKDOWN RENDERER
-   Converts AI output into beautiful HTML
---------------------------------------------------------*/
-function markdownToHtml(md) {
+
+/* -----------------------------------------------------
+   ADVANCED MARKDOWN RENDERER (GitHub-style)
+------------------------------------------------------*/
+function renderMarkdown(md) {
   if (!md) return "";
 
-  return md
-    // Headings
-    .replace(/^### (.*$)/gim, "<h3>$1</h3>")
-    .replace(/^## (.*$)/gim, "<h2>$1</h2>")
-    .replace(/^# (.*$)/gim, "<h1>$1</h1>")
+  let html = md;
 
-    // Bold + Italic
-    .replace(/\*\*\*(.*?)\*\*\*/gim, "<strong><em>$1</em></strong>")
-    .replace(/\*\*(.*?)\*\*/gim, "<strong>$1</strong>")
-    .replace(/\*(.*?)\*/gim, "<em>$1</em>")
+  // Handle bullet points (*, -, •)
+  html = html.replace(/^\s*[\*\-•]\s+(.*)$/gm, "<li>$1</li>");
 
-    // Bullet Points
-    .replace(/^\* (.*$)/gim, "<li>$1</li>")
+  // Wrap <li> blocks inside <ul>
+  html = html.replace(/(<li>[\s\S]*?<\/li>)/g, "<ul>$1</ul>");
 
-    // Code Blocks (```code```)
-    .replace(/```([^`]+)```/gim, "<pre><code>$1</code></pre>")
+  // Headings
+  html = html.replace(/^### (.*)$/gm, "<h3>$1</h3>");
+  html = html.replace(/^## (.*)$/gm, "<h2>$1</h2>");
+  html = html.replace(/^# (.*)$/gm, "<h1>$1</h1>");
 
-    // Line Breaks
-    .replace(/\n/g, "<br>");
+  // Bold, italic, underline
+  html = html.replace(/\*\*\*(.*?)\*\*\*/g, "<strong><em>$1</em></strong>");
+  html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/\*(.*?)\*/g, "<em>$1</em>");
+
+  // Inline code
+  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+
+  // Code blocks
+  html = html.replace(/```([\s\S]*?)```/g, "<pre><code>$1</code></pre>");
+
+  // Blockquote
+  html = html.replace(/^> (.*)$/gm, "<blockquote>$1</blockquote>");
+
+  // Line breaks
+  html = html.replace(/\n/g, "<br>");
+
+  return html;
 }
 
-// Create premium glass-style modal
+
+/* -----------------------------------------------------
+   MODAL UI
+------------------------------------------------------*/
 function showModal(title, content) {
   const modal = document.createElement("div");
   modal.id = "ai-toolkit-modal";
@@ -119,14 +151,15 @@ function showModal(title, content) {
     maxHeight: "60vh"
   });
 
-  // Render Markdown → HTML
-  body.innerHTML = markdownToHtml(content);
+  // Render Markdown
+  body.innerHTML = renderMarkdown(content);
 
-  // Add list styling
-  body.querySelectorAll("li").forEach(li => {
-    li.style.marginLeft = "18px";
-    li.style.marginBottom = "6px";
-  });
+  // Syntax Highlighting
+  setTimeout(() => {
+    document.querySelectorAll("pre code").forEach((block) => {
+      try { hljs.highlightElement(block); } catch (e) {}
+    });
+  }, 50);
 
   // FOOTER
   const footer = document.createElement("div");
@@ -149,8 +182,7 @@ function showModal(title, content) {
     cursor: "pointer",
     fontSize: "13px",
     fontWeight: "600",
-    boxShadow: "0 3px 10px rgba(99,102,241,0.3)",
-    transition: "0.2s"
+    boxShadow: "0 3px 10px rgba(99,102,241,0.3)"
   });
 
   copyBtn.onclick = () => {
@@ -161,27 +193,18 @@ function showModal(title, content) {
 
   footer.appendChild(copyBtn);
 
-  // Assemble modal
+  // Assemble
   modal.appendChild(header);
   modal.appendChild(body);
   modal.appendChild(footer);
   document.body.appendChild(modal);
 
-  // Add animation
+  // Animations
   const style = document.createElement("style");
   style.textContent = `
     @keyframes slideIn {
       from { transform: translateX(120%); opacity: 0; }
       to { transform: translateX(0); opacity: 1; }
-    }
-
-    #ai-toolkit-modal pre {
-      background: #1e1e1e;
-      padding: 10px;
-      border-radius: 8px;
-      color: #e5e7eb;
-      overflow-x: auto;
-      font-size: 13px;
     }
   `;
   document.head.appendChild(style);
