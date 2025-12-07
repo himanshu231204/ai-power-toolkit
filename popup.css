@@ -1,0 +1,300 @@
+/* --------------------------------------------------
+   MODERN PREMIUM UI THEME (AI Toolkit)
+-------------------------------------------------- */
+
+:root {
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.55);
+  --text: #111827;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --radius: 12px;
+
+  --shadow-sm: 0 2px 6px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+body {
+  width: 370px;
+  min-height: 520px;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------
+   HEADER
+-------------------------------------------------- */
+
+.header {
+  background: linear-gradient(135deg, #6366f1, #818cf8);
+  padding: 16px;
+  border-radius: 0 0 16px 16px;
+  color: white;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.settings-btn {
+  background: rgba(255,255,255,0.25);
+  border: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  backdrop-filter: blur(6px);
+  transition: 0.2s;
+}
+
+.settings-btn:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+/* --------------------------------------------------
+   TABS
+-------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  background: var(--surface);
+  padding: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.25s;
+  color: var(--text-muted);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-btn:hover {
+  background: #eef2ff;
+}
+
+/* --------------------------------------------------
+   CONTENT WRAPPER
+-------------------------------------------------- */
+
+.content-wrapper {
+  padding: 16px;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* --------------------------------------------------
+   CARD / BOX UI
+-------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  padding: 16px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.output-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+/* --------------------------------------------------
+   LABELS / INPUTS
+-------------------------------------------------- */
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
+.textarea, .input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  background: #fafafa;
+  transition: 0.2s;
+}
+
+.textarea:focus, .input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: white;
+}
+
+.textarea {
+  min-height: 110px;
+}
+
+.code-area {
+  font-family: "Consolas", monospace;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  border-color: #333;
+}
+
+/* --------------------------------------------------
+   BUTTONS
+-------------------------------------------------- */
+
+.primary-btn {
+  background: var(--primary);
+  color: white;
+  padding: 10px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.primary-btn:hover {
+  background: var(--primary-hover);
+}
+
+.primary-btn.full {
+  width: 100%;
+}
+
+.secondary-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.secondary-btn:hover {
+  background: #f3f4f6;
+}
+
+/* --------------------------------------------------
+   OUTPUT BLOCK
+-------------------------------------------------- */
+
+.output-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.copy-btn {
+  border: none;
+  background: none;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.output-box {
+  background: white;
+  padding: 12px;
+  border-radius: var(--radius);
+  min-height: 110px;
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.code-output {
+  background: #f0f0f0;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+/* --------------------------------------------------
+   LOADER
+-------------------------------------------------- */
+
+#loader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.75);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(4px);
+  z-index: 99;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 4px solid #ddd;
+  border-top: 4px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  margin-bottom: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.helper {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-align: left;
+}
+
+#status-msg {
+  font-size: 13px;
+  color: green;
+  margin-top: 8px;
+  text-align: center;
+}

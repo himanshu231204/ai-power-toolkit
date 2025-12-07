@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Power Toolkit</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1 class="title">⚡ AI Power Toolkit</h1>
+    <button id="btn-settings-toggle" class="settings-btn" title="Settings">⚙</button>
+  </header>
+
+  <!-- TAB NAVIGATION -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="rewrite">Rewrite</button>
+    <button class="tab-btn" data-tab="summarize">Summarize</button>
+    <button class="tab-btn" data-tab="explain">Code</button>
+  </nav>
+
+  <!-- MAIN WRAPPER -->
+  <main class="content-wrapper">
+
+    <!-- REWRITE TAB -->
+    <section id="rewrite" class="tab-content active">
+      <div class="card">
+        <label class="label">Text to Rewrite</label>
+        <textarea id="rewrite-input" class="textarea" placeholder="Paste text here..."></textarea>
+
+        <div class="row">
+          <select id="rewrite-tone" class="select">
+            <option value="Simple">Simple</option>
+            <option value="Formal">Formal</option>
+            <option value="Professional" selected>Professional</option>
+            <option value="Creative">Creative</option>
+            <option value="Human-like">Human-like</option>
+          </select>
+
+          <button id="btn-rewrite" class="primary-btn">Rewrite</button>
+        </div>
+      </div>
+
+      <div class="card output-card">
+        <div class="output-header">
+          <span>Output</span>
+          <button class="copy-btn" data-target="rewrite-output">Copy</button>
+        </div>
+        <div id="rewrite-output" class="output-box"></div>
+      </div>
+    </section>
+
+    <!-- SUMMARIZE TAB -->
+    <section id="summarize" class="tab-content">
+      <div class="card">
+        <label class="label">Text, URL or YouTube Link</label>
+        <textarea id="sum-input" class="textarea" placeholder="Paste article URL, YouTube link or text..."></textarea>
+
+        <button id="btn-summarize" class="primary-btn full">Summarize</button>
+      </div>
+
+      <div class="card output-card">
+        <div class="output-header">
+          <span>Summary</span>
+          <button class="copy-btn" data-target="sum-output">Copy</button>
+        </div>
+        <div id="sum-output" class="output-box"></div>
+      </div>
+    </section>
+
+    <!-- CODE TAB -->
+    <section id="explain" class="tab-content">
+      <div class="card">
+        <label class="label">Code Snippet</label>
+        <textarea id="code-input" class="textarea code-area" placeholder="Paste code here..."></textarea>
+
+        <button id="btn-explain" class="primary-btn full">Explain Code</button>
+      </div>
+
+      <div class="card output-card">
+        <div class="output-header">
+          <span>Explanation</span>
+          <button class="copy-btn" data-target="code-output">Copy</button>
+        </div>
+        <div id="code-output" class="output-box code-output"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS TAB -->
+    <section id="settings" class="tab-content">
+      <div class="card">
+        <h3>Settings</h3>
+
+        <label class="label">Gemini API Key</label>
+        <input type="password" id="api-key-input" class="input" placeholder="Paste your API Key">
+
+        <p class="helper">
+          Get your API key from 
+          <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a>
+        </p>
+
+        <button id="btn-save-key" class="primary-btn full">Save Key</button>
+
+        <hr>
+
+        <button id="btn-clear-history" class="secondary-btn full">Clear All Data</button>
+        <p id="status-msg"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LOADER -->
+  <div id="loader" class="loader hidden">
+    <div class="spinner"></div>
+    <p>AI is thinking…</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
